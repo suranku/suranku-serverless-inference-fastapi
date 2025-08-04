@@ -17,3 +17,6 @@ model_endpoint/runtime/serving_api/custom_lambda_utils/model_artifacts/*
 
 # ignore MacOS file system stuff
 .DS_Store
+
+#ignore idea files
+.idea/

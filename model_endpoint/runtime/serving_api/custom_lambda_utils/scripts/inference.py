@@ -1,6 +1,8 @@
 import sys
 import os
 import logging
+from langchain.chains import RetrievalQA
+from langchain_ollama import ChatOllama
 
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
@@ -26,3 +28,16 @@ tokenizer = AutoTokenizer.from_pretrained(PATH_TO_MODEL_ARTIFACTS)
 question_answerer = pipeline(
     task="question-answering", model=model, tokenizer=tokenizer
 )
+
+
+def simpleLLM(text):
+    qa_chain = RetrievalQA.from_chain_type(
+        llm=ChatOllama(model="llama3", temperature=0.0),
+        chain_type="stuff",
+        return_source_documents=True,
+    )
+
+    return qa_chain.invoke(text)
+
+
+

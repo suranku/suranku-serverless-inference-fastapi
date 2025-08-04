@@ -37,7 +37,16 @@ async def get_answer(question: str, context: str) -> dict:
     """
     from custom_lambda_utils.scripts.inference import question_answerer
 
+
+
     return question_answerer(question=question, context=context)
+
+
+@app.get("/askLLM")
+async def get_answer(question: str) -> str:
+    from custom_lambda_utils.scripts.inference import simpleLLM
+
+    return simpleLLM(question)
 
 
 def lambda_handler(event, context):

@@ -13,7 +13,7 @@ FastapiModelServingStack(
     "FastapiModelServingStack",
     env=cdk.Environment(
         account=os.getenv("CDK_DEFAULT_ACCOUNT"),
-        region=app.node.try_get_context("DEPLOYMENT_REGION"),
+        region=app.node.try_get_context("us-east-2"),
     ),
 )
 
